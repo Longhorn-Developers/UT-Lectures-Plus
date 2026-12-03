@@ -1,3 +1,5 @@
+import { attachVideoThumbnail } from './thumbnails';
+
 export const VIEW_MODE_KEY = 'utlp-view-mode';
 
 let listResizeObservers: ResizeObserver[] = [];
@@ -14,7 +16,7 @@ function buildThumbnail(): HTMLElement {
     Object.assign(thumb.style, {
         width: '100%',
         aspectRatio: '16 / 9',
-        background: '#d1d5db',
+        background: '#000000',
         flexShrink: '0',
         position: 'relative',
         borderRadius: '6px',
@@ -102,6 +104,7 @@ function applyGridCard(episode: HTMLElement, link: HTMLAnchorElement | null, tit
         thumb.style.position = 'relative';
     }
     thumb.style.display = 'block';
+    attachVideoThumbnail(thumb, link?.href);
 
     thumb.addEventListener('click', e => {
         e.stopPropagation();
