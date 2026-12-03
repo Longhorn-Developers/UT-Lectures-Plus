@@ -16,7 +16,7 @@ function buildThumbnail(): HTMLElement {
     Object.assign(thumb.style, {
         width: '100%',
         aspectRatio: '16 / 9',
-        background: '#d1d5db',
+        background: '#000000',
         flexShrink: '0',
         position: 'relative',
         borderRadius: '6px',
