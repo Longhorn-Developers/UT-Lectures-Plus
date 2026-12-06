@@ -102,18 +102,19 @@ function applyGridCard(episode: HTMLElement, link: HTMLAnchorElement | null, tit
         thumb = buildThumbnail();
         episode.insertBefore(thumb, episode.firstChild);
         thumb.style.position = 'relative';
+
+        //Create handler on thumbnail creation block to avoid multiple handlers being created when grid view switches.
+        thumb.addEventListener('click', e => {
+            e.stopPropagation();
+            e.preventDefault();
+            const link = episode.querySelector<HTMLAnchorElement>('a');
+            if (link?.href) {
+                window.open(link.href, link.target || '_blank');
+            }
+        });
     }
     thumb.style.display = 'block';
     attachVideoThumbnail(thumb, link?.href);
-
-    thumb.addEventListener('click', e => {
-        e.stopPropagation();
-        e.preventDefault();
-        const link = episode.querySelector<HTMLAnchorElement>('a');
-        if (link?.href) {
-            window.open(link.href, link.target || '_blank');
-        }
-    });
 
     if (link) {
         link.style.cssText =
